@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #030609;
+  --ink: #edf0ec;
+  --muted: rgba(222, 230, 226, .56);
+  --gold: #c8a66a;
+  --green: #6ea78b;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--bg); }
+body { color: var(--ink); }
+button, a { font: inherit; }
+#experience { position: relative; width: 100%; height: 100%; min-height: 420px; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 50% 85%, #07131b 0%, #030609 48%, #010203 100%); }
+#scene-container { position: absolute; inset: 0; z-index: 0; }
+#scene-container canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+
+.topbar { position: absolute; z-index: 2; top: max(22px, env(safe-area-inset-top)); left: clamp(18px, 4vw, 58px); right: clamp(18px, 4vw, 58px); display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; pointer-events: auto; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(200,166,106,.72); border-radius: 50%; color: var(--gold); font: 600 17px "Playfair Display", serif; }
+.brand-copy { display: grid; gap: 3px; letter-spacing: .16em; }
+.brand-copy strong { font-size: 11px; font-weight: 600; }
+.brand-copy small { color: var(--muted); font-size: 8px; letter-spacing: .13em; }
+.top-status { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 9px; letter-spacing: .13em; }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: #79b99a; box-shadow: 0 0 10px rgba(121,185,154,.8); }
+
+.intro { position: absolute; z-index: 2; left: clamp(22px, 7vw, 104px); top: 27%; max-width: 340px; pointer-events: none; text-shadow: 0 2px 24px rgba(0,0,0,.4); }
+.eyebrow { margin: 0 0 17px; color: var(--gold); font-size: 9px; letter-spacing: .22em; }
+.intro h1 { margin: 0; font: 500 clamp(42px, 6.5vw, 82px)/.98 "Playfair Display", Georgia, serif; letter-spacing: -.045em; }
+.intro h1 em { color: #a7b9b2; font-weight: 500; }
+.intro-copy { margin-top: 20px; color: rgba(226,233,229,.62); font-size: 12px; letter-spacing: .04em; }
+
+.scene-caption { position: absolute; z-index: 2; right: clamp(22px, 7vw, 100px); bottom: 23%; display: flex; align-items: center; gap: 10px; color: rgba(226,233,229,.66); font-size: 9px; letter-spacing: .19em; pointer-events: none; }
+.caption-line { width: 32px; height: 1px; background: var(--gold); opacity: .8; }
+
+.controls-panel { position: absolute; z-index: 3; left: 50%; bottom: max(58px, calc(env(safe-area-inset-bottom) + 48px)); transform: translateX(-50%); display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+.control-button { display: inline-flex; align-items: center; gap: 9px; padding: 11px 15px; border: 1px solid rgba(211,220,214,.22); border-radius: 2px; color: var(--ink); background: rgba(5,11,13,.52); backdrop-filter: blur(12px); cursor: pointer; font-size: 9px; letter-spacing: .14em; transition: border-color .2s, background .2s; }
+.control-button:hover, .control-button:focus-visible { border-color: rgba(200,166,106,.75); background: rgba(17,26,25,.75); outline: none; }
+.control-button span:first-child { color: var(--gold); font-size: 16px; }
+.gesture-hint { color: rgba(222,230,226,.5); font-size: 8px; letter-spacing: .13em; }
+.gesture-hint i { padding: 0 5px; color: var(--gold); font-style: normal; }
+
+.footer { position: absolute; z-index: 2; bottom: max(18px, env(safe-area-inset-bottom)); left: clamp(18px, 4vw, 58px); right: clamp(18px, 4vw, 58px); display: flex; align-items: center; gap: 11px; color: rgba(222,230,226,.38); font-size: 8px; letter-spacing: .16em; pointer-events: none; }
+.footer-divider { width: 25px; height: 1px; background: rgba(200,166,106,.6); }
+
+.loading-screen { position: absolute; z-index: 5; inset: 0; display: grid; align-content: center; justify-items: center; gap: 14px; background: #030609; transition: opacity .7s ease, visibility .7s ease; }
+.loading-screen.is-hidden { opacity: 0; visibility: hidden; }
+.loading-logo { color: var(--gold); font: 500 42px "Playfair Display", Georgia, serif; letter-spacing: .18em; }
+.loading-track { width: 112px; height: 1px; overflow: hidden; background: rgba(255,255,255,.13); }
+.loading-track span { display: block; width: 45%; height: 100%; background: var(--gold); animation: loading 1.15s ease-in-out infinite alternate; }
+.loading-screen p { color: rgba(222,230,226,.48); font-size: 8px; letter-spacing: .2em; }
+@keyframes loading { from { transform: translateX(-5%); } to { transform: translateX(130%); } }
+.error-message { position: absolute; z-index: 8; left: 50%; top: 50%; transform: translate(-50%,-50%); width: min(90%, 420px); padding: 18px; border: 1px solid rgba(255,255,255,.2); background: #101719; color: white; font-size: 13px; text-align: center; }
+
+@media (max-width: 650px) {
+  .intro { top: 23%; max-width: 245px; }
+  .intro h1 { font-size: clamp(42px, 12vw, 62px); }
+  .intro-copy { font-size: 10px; }
+  .scene-caption { bottom: 22%; right: 22px; font-size: 8px; }
+  .controls-panel { bottom: max(62px, calc(env(safe-area-inset-bottom) + 52px)); gap: 10px; }
+  .gesture-hint { display: none; }
+  .footer { font-size: 7px; }
+}
+@media (max-height: 520px) {
+  .intro { top: 22%; }
+  .intro h1 { font-size: 42px; }
+  .scene-caption { bottom: 18%; }
+  .controls-panel { bottom: 48px; }
+}

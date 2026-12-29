@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030609">
+  <title>NEO STUDIO — Space Foundation</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="experience" aria-label="NEO STUDIO interactive space scene">
+    <div id="scene-container"></div>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="NEO STUDIO home">
+        <span class="brand-mark">N</span>
+        <span class="brand-copy">
+          <strong>NEO STUDIO</strong>
+          <small>SPACE FOUNDATION · PHASE 01</small>
+        </span>
+      </a>
+      <div class="top-status">
+        <span class="status-dot"></span>
+        <span id="quality-label">ADAPTIVE · HIGH</span>
+      </div>
+    </header>
+
+    <section class="intro" aria-label="Scene introduction">
+      <p class="eyebrow">A QUIET PLACE BEYOND THE WORLD</p>
+      <h1>Find your<br><em>own orbit.</em></h1>
+      <p class="intro-copy">A first glimpse of the NEO universe.</p>
+    </section>
+
+    <div class="scene-caption">
+      <span class="caption-line"></span>
+      <span>EARTH · LUNAR ORBIT</span>
+    </div>
+
+    <nav class="controls-panel" aria-label="Camera controls">
+      <button id="reset-camera" class="control-button" type="button" title="Reset camera">
+        <span aria-hidden="true">↺</span><span>RESET VIEW</span>
+      </button>
+      <div class="gesture-hint">DRAG TO ORBIT <i>·</i> PINCH TO ZOOM</div>
+    </nav>
+
+    <footer class="footer">
+      <span>NEO STUDIO</span>
+      <span class="footer-divider"></span>
+      <span>AN INTERACTIVE WORLD IN PROGRESS</span>
+    </footer>
+
+    <div id="loading" class="loading-screen">
+      <div class="loading-logo">NEO</div>
+      <div class="loading-track"><span></span></div>
+      <p>PREPARING YOUR ORBIT</p>
+    </div>
+
+    <div id="error-message" class="error-message" role="status" hidden>
+      WebGL could not start. Please try a recent version of Chrome or Firefox.
+    </div>
+  </main>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
